@@ -11,3 +11,4 @@ mlruns/
 mlflow.db
 *.joblib
 .dagster/
+dbt/.user.yml
