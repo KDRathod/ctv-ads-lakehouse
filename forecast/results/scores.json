@@ -1,12 +1,12 @@
 {
-  "mape_model": 23.58,
-  "mape_baseline": 28.9,
-  "mape_model_normal_days": 23.72,
-  "mape_baseline_normal_days": 28.5,
-  "mape_model_holiday": 23.24,
-  "mape_baseline_holiday": 29.9,
-  "daily_total_mape_model_normal_days": 5.15,
-  "daily_total_mape_baseline_normal_days": 4.91,
-  "daily_total_mape_model_holiday": 20.44,
-  "daily_total_mape_baseline_holiday": 24.7
+  "mape_model": 22.44,
+  "mape_baseline": 27.91,
+  "mape_model_normal_days": 21.9,
+  "mape_baseline_normal_days": 27.53,
+  "mape_model_holiday": 23.79,
+  "mape_baseline_holiday": 28.87,
+  "daily_total_mape_model_normal_days": 2.83,
+  "daily_total_mape_baseline_normal_days": 5.02,
+  "daily_total_mape_model_holiday": 23.67,
+  "daily_total_mape_baseline_holiday": 25.65
 }
