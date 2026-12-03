@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_viewer
+    columns:
+      - name: viewer_id
+        data_tests: [unique, not_null]
+
+  - name: dim_title
+    columns:
+      - name: title_id
+        data_tests: [unique, not_null]
+
+  - name: dim_campaign
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+
+  - name: fct_ad_slots
+    description: One row per ad slot (avail). An impression is a filled slot.
+    columns:
+      - name: slot_id
+        data_tests: [unique, not_null]
+      - name: viewer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_viewer')
+                field: viewer_id
+      - name: campaign_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_campaign')
+                field: campaign_id
+      - name: genre
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [drama, reality, comedy, action, kids, documentary]
+      - name: daypart
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [morning, afternoon, prime, late_night]
+      - name: break_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pre, mid]
+
+  - name: fct_watch_sessions
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+      - name: title_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+
+  - name: fct_conversions
+    columns:
+      - name: conversion_id
+        data_tests: [unique, not_null]
+
+  - name: agg_daily_inventory
+    description: Daily avails, impressions, fill rate and revenue per genre and daypart.

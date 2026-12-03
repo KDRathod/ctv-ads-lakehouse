@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: ctv
+    tables:
+      - name: viewers
+      - name: titles
+      - name: campaigns
+      - name: watch_sessions
+      - name: ad_slots
+      - name: conversions
