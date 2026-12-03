@@ -7,3 +7,6 @@ data/
 dbt/logs/
 dbt/target/
 dbt/dbt_packages/
+mlruns/
+mlflow.db
+*.joblib
