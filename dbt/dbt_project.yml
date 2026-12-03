@@ -1,0 +1,13 @@
+name: ctv_ads
+version: "1.0.0"
+profile: ctv_ads
+model-paths: ["models"]
+
+models:
+  ctv_ads:
+    staging:
+      +materialized: view          # light cleanup layer, no data copied
+    marts:
+      +materialized: table         # the star schema, stored as Iceberg tables
+      +table_type: iceberg
+      +format: parquet

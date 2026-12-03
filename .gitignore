@@ -4,3 +4,6 @@ data/
 *.duckdb
 .env
 .DS_Store
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/

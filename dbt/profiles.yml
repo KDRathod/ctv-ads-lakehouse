@@ -1,0 +1,14 @@
+ctv_ads:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      region_name: "{{ env_var('AWS_REGION') }}"
+      aws_profile_name: "{{ env_var('AWS_PROFILE') }}"
+      s3_staging_dir: "s3://{{ env_var('BUCKET') }}/athena-results/dbt/"
+      s3_data_dir: "s3://{{ env_var('BUCKET') }}/marts/"
+      s3_data_naming: schema_table_unique
+      database: awsdatacatalog
+      schema: ctv_marts
+      work_group: primary
+      threads: 4
