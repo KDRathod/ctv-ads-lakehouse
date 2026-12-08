@@ -11,3 +11,7 @@ models:
       +materialized: table         # the star schema, stored as Iceberg tables
       +table_type: iceberg
       +format: parquet
+    reports:
+      +materialized: table
+      +table_type: iceberg
+      +format: parquet

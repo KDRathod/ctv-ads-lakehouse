@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: rpt_daily_kpis
+    description: One row per day with the headline numbers (sessions, avails, fill rate, revenue, eCPM, conversions).
+    columns:
+      - name: event_date
+        data_tests: [unique, not_null]
+
+  - name: rpt_campaign_performance
+    description: One row per campaign with delivery, reach, frequency, revenue, attributed conversions and ROAS.
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]

@@ -118,6 +118,10 @@ def main() -> None:
                            "features": ",".join(CATEGORICAL + NUMERIC), "loss": "poisson"})
         mlflow.log_metrics(scores)
         os.makedirs("forecast/results", exist_ok=True)
+        # the 14 test days, forecast vs actual, for the dashboard
+        test[["event_date", "genre", "daypart", "avails", "model", "baseline"]].rename(
+            columns={"model": "forecast", "baseline": "baseline_forecast"}).to_parquet(
+            "forecast/results/forecast_vs_actual.parquet", index=False)
         joblib.dump(model, "forecast/results/inventory_model.joblib")
         mlflow.log_artifact("forecast/results/inventory_model.joblib")   # the model, kept with the run
 
